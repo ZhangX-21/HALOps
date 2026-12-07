@@ -19,7 +19,7 @@ See the [NVIDIA CUDA compatibility matrix](https://docs.nvidia.com/deploy/cuda-c
 Prebuilt wheels are available for Python 3.12 with CUDA 13.2 on Linux x86_64 and aarch64. With a CUDA 13.2 build of PyTorch installed, install the [prebuilt HALOps package](https://www.paddlepaddle.org.cn/packages/stable/cu132/halops/) directly:
 
 ```bash
-python -m pip install halops==0.1.0 -f https://www.paddlepaddle.org.cn/packages/stable/cu132/halops/
+python -m pip install halops==0.2.0 -f https://www.paddlepaddle.org.cn/packages/stable/cu132/halops/
 ```
 
 For other Python or CUDA versions, [build from source](#build-from-source).
@@ -54,5 +54,13 @@ b_fp8, scale_b = group_wise_quant(b, mode="w8a8-mxfp8", use_swizzle=True)
 output = torch.empty((M, N), device="cuda", dtype=torch.bfloat16)
 
 dense_gemm(a_fp8, b_fp8, scale_a, scale_b, output, mode="w8a8-mxfp8")
+print(output.shape, output.dtype)
+```
+
+Native BF16 needs no quantization; pass `None` for the scale factors:
+
+```python
+output = torch.empty((M, N), device="cuda", dtype=torch.bfloat16)
+dense_gemm(a, b, None, None, output, mode="bf16")
 print(output.shape, output.dtype)
 ```
